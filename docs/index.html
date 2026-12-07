@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi — NoteKita</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #4f46e5;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #312e81;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin-top: 26px; font-size: 19px; color: var(--accent); }
+    p, li { color: var(--muted); font-size: 15px; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text);
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Kebijakan Privasi Resmi</span>
+    <h1>NoteKita — AI Note Taker &amp; Rangkum Rapat</h1>
+    <p><strong>Terakhir diperbarui:</strong> Desember 2026<br />
+       <strong>Pengembang:</strong> Bangun Studio (<code>com.bangunstudio.notekita</code>)</p>
+
+    <p>NoteKita menghargai privasi pengguna. Aplikasi ini dirancang dengan prinsip <strong>local-first</strong>: catatan, rekaman audio rapat, daftar tugas, dan mesin perangkum bawaan (<em>Smart Offline</em>) berjalan dan disimpan <strong>secara lokal di perangkat Anda</strong> tanpa mengirim data ke server pengembang.</p>
+
+    <h2>1. Data yang Diproses</h2>
+    <ul>
+      <li><strong>Catatan, Transkrip &amp; Daftar Tugas:</strong> Disimpan secara lokal di penyimpanan internal aplikasi dan tidak disinkronkan ke server Bangun Studio.</li>
+      <li><strong>Rekaman Audio Rapat:</strong> File audio (<code>.m4a</code>) disimpan di folder internal aplikasi pada perangkat Anda hingga Anda menghapusnya.</li>
+      <li><strong>Ekspor PDF &amp; Berbagi:</strong> Dokumen PDF notulen dibuat secara lokal di perangkat Anda dan hanya dibagikan ke aplikasi lain saat Anda memilih untuk mengekspornya.</li>
+    </ul>
+
+    <h2>2. Izin Aplikasi</h2>
+    <ul>
+      <li><strong>Mikrofon (<code>RECORD_AUDIO</code>):</strong> Hanya aktif saat Anda menekan tombol rekam suara rapat atau dikte suara.</li>
+      <li><strong>Internet (<code>INTERNET</code>):</strong> Tidak dipakai oleh mode bawaan <em>Smart Offline</em>. Hanya digunakan jika Anda secara opsional memasukkan API key Google Gemini atau penyedia kompatibel OpenAI milik Anda sendiri di menu Pengaturan.</li>
+    </ul>
+
+    <h2>3. Fitur AI Cloud Opsional (BYOK)</h2>
+    <p>Apabila Anda memilih mode AI Cloud dengan API key pribadi Anda, API key disimpan secara lokal di perangkat Anda dan teks catatan dikirim langsung dari perangkat ke endpoint penyedia AI yang Anda pilih.</p>
+
+    <h2>4. Penyimpanan &amp; Penghapusan Data</h2>
+    <p>Anda memiliki kendali penuh untuk mengubah, menghapus catatan beserta file rekamannya kapan saja dari dalam aplikasi, atau menghapus seluruh data dengan mencopot pemasangan (<em>uninstall</em>) aplikasi.</p>
+
+    <h2>5. Iklan &amp; Pihak Ketiga</h2>
+    <p>NoteKita <strong>tidak</strong> menampilkan iklan, <strong>tidak</strong> menggunakan SDK pelacak analitik, dan <strong>tidak</strong> menjual atau membagikan data pribadi pengguna ke pihak ketiga.</p>
+
+    <footer>
+      Pertanyaan mengenai kebijakan privasi ini dapat dikirim melalui alamat email pengembang yang tercantum pada halaman Google Play Store NoteKita.
+    </footer>
+  </main>
+</body>
+</html>
