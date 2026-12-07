@@ -1,0 +1,16 @@
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+.idea/
+.DS_Store
+/build
+/app/build
+/captures
+.cxx/
+*.jks
+keystore.properties
+play-service-account.json
+/*.apk
+/playstore_assets/*.apk
+/playstore_assets/*.aab
