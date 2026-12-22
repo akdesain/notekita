@@ -4,34 +4,40 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Note card -->
+    <!-- Lightweight monoline rounded note outline with open top-right corner for AI spark -->
     <path
-        android:fillColor="#F8FAFC"
-        android:pathData="M31,24 L67,24 L77,34 L77,80 C77,82.2 75.2,84 73,84 L31,84 C28.8,84 27,82.2 27,80 L27,28 C27,25.8 28.8,24 31,24 Z" />
-    <!-- Folded top-right corner -->
+        android:fillColor="#00000000"
+        android:strokeColor="#F8FAFC"
+        android:strokeWidth="3.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M57,28 L37,28 Q30,28 30,35 L30,73 Q30,80 37,80 L67,80 Q74,80 74,73 L74,45" />
+    <!-- Title accent stroke -->
     <path
-        android:fillColor="#C7D2FE"
-        android:pathData="M67,24 L67,34 L77,34 Z" />
-    <!-- Indigo header bar inside note -->
+        android:fillColor="#00000000"
+        android:strokeColor="#818CF8"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M40,43 L54,43" />
+    <!-- Lightweight summary strokes -->
     <path
-        android:fillColor="#4F46E5"
-        android:pathData="M35,38 L58,38 C59.1,38 60,38.9 60,40 C60,41.1 59.1,42 58,42 L35,42 C33.9,42 33,41.1 33,40 C33,38.9 33.9,38 35,38 Z" />
-    <!-- Summary text lines -->
+        android:fillColor="#00000000"
+        android:strokeColor="#E2E8F0"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:pathData="M40,54 L64,54" />
     <path
-        android:fillColor="#64748B"
-        android:pathData="M34,49 L68,49 L68,52.5 L34,52.5 Z" />
+        android:fillColor="#00000000"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round"
+        android:pathData="M40,65 L57,65" />
+    <!-- Minimalist AI 4-point spark outline framing the open corner -->
     <path
-        android:fillColor="#94A3B8"
-        android:pathData="M34,57 L64,57 L64,60.5 L34,60.5 Z" />
-    <path
-        android:fillColor="#94A3B8"
-        android:pathData="M34,65 L56,65 L56,68.5 L34,68.5 Z" />
-    <!-- Teal AI Spark Badge -->
-    <path
-        android:fillColor="#14B8A6"
-        android:pathData="M71,60 C77.6,60 83,65.4 83,72 C83,78.6 77.6,84 71,84 C64.4,84 59,78.6 59,72 C59,65.4 64.4,60 71,60 Z" />
-    <!-- Four-point AI spark inside badge -->
-    <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M71,64.5 L72.9,69.8 L78.2,71.7 L72.9,73.6 L71,78.9 L69.1,73.6 L63.8,71.7 L69.1,69.8 Z" />
+        android:fillColor="#1A2DD4BF"
+        android:strokeColor="#2DD4BF"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M71,22 Q71,32 81,32 Q71,32 71,42 Q71,32 61,32 Q71,32 71,22 Z" />
 </vector>

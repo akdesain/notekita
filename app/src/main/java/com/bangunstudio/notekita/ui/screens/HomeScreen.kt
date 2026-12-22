@@ -1,6 +1,7 @@
 package com.bangunstudio.notekita.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -11,9 +12,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,17 +26,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.EditNote
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.RecordVoiceOver
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.GraphicEq
+import androidx.compose.material.icons.outlined.Mic
+import androidx.compose.material.icons.outlined.PushPin
+import androidx.compose.material.icons.outlined.RecordVoiceOver
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -46,6 +49,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -61,7 +65,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
@@ -71,6 +74,8 @@ import com.bangunstudio.notekita.model.NoteCategory
 import com.bangunstudio.notekita.model.NoteItem
 import com.bangunstudio.notekita.ui.NoteUiState
 import com.bangunstudio.notekita.ui.NoteViewModel
+import com.bangunstudio.notekita.ui.components.AdaptiveContentContainer
+import com.bangunstudio.notekita.ui.components.NoteKitaBrandMark
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -102,27 +107,7 @@ fun HomeScreen(
             TopAppBar(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(34.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(
-                                    Brush.linearGradient(
-                                        listOf(
-                                            MaterialTheme.colorScheme.primary,
-                                            MaterialTheme.colorScheme.secondary
-                                        )
-                                    )
-                                ),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
-                                contentDescription = null,
-                                tint = Color.White,
-                                modifier = Modifier.size(19.dp)
-                            )
-                        }
+                        NoteKitaBrandMark(containerSize = 36.dp)
                         Spacer(Modifier.width(10.dp))
                         Column {
                             Text(
@@ -165,309 +150,337 @@ fun HomeScreen(
         bottomBar = bottomBar,
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
-        LazyColumn(
+        AdaptiveContentContainer(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding)
+                .imePadding()
         ) {
-            if (uiState.isSummarizing) {
-                item {
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer
-                        )
-                    ) {
-                        Column(modifier = Modifier.padding(14.dp)) {
-                            Text(
-                                text = "Sedang merangkum catatan...",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (uiState.isSummarizing) {
+                    item {
+                        Card(
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.primaryContainer
+                            ),
+                            shape = MaterialTheme.shapes.medium
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                Text(
+                                    text = "Sedang merangkum catatan...",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                                Spacer(Modifier.height(8.dp))
+                                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                            }
                         }
                     }
                 }
-            }
 
-            // Panel Rekaman Aktif
-            item {
-                AnimatedVisibility(visible = uiState.isRecording) {
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFF0F172A)
-                        ),
-                        shape = RoundedCornerShape(20.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
+                // Panel Rekaman Aktif
+                item {
+                    AnimatedVisibility(visible = uiState.isRecording) {
+                        val recSurface = MaterialTheme.colorScheme.inverseSurface
+                        val recOnSurface = MaterialTheme.colorScheme.inverseOnSurface
+                        Card(
+                            colors = CardDefaults.cardColors(containerColor = recSurface),
+                            shape = MaterialTheme.shapes.large
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(10.dp)
-                                            .clip(CircleShape)
-                                            .background(Color(0xFFEF4444))
-                                    )
-                                    Spacer(Modifier.width(8.dp))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Box(
+                                            modifier = Modifier
+                                                .size(10.dp)
+                                                .clip(CircleShape)
+                                                .background(MaterialTheme.colorScheme.error)
+                                        )
+                                        Spacer(Modifier.width(8.dp))
+                                        Text(
+                                            text = "Merekam Audio Rapat",
+                                            color = recOnSurface,
+                                            style = MaterialTheme.typography.titleSmall,
+                                            fontWeight = FontWeight.Bold
+                                        )
+                                    }
                                     Text(
-                                        text = "Merekam Audio Rapat",
-                                        color = Color.White,
-                                        style = MaterialTheme.typography.titleSmall,
+                                        text = NoteViewModel.formatDuration(uiState.recordingElapsedMs),
+                                        color = Color(0xFF2DD4BF),
+                                        style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold
                                     )
                                 }
+
+                                OutlinedTextField(
+                                    value = recTitle,
+                                    onValueChange = { recTitle = it },
+                                    placeholder = { Text("Judul rapat (opsional)") },
+                                    singleLine = true,
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedTextColor = recOnSurface,
+                                        unfocusedTextColor = recOnSurface,
+                                        focusedBorderColor = Color(0xFF2DD4BF),
+                                        unfocusedBorderColor = recOnSurface.copy(alpha = 0.35f),
+                                        focusedPlaceholderColor = recOnSurface.copy(alpha = 0.65f),
+                                        unfocusedPlaceholderColor = recOnSurface.copy(alpha = 0.65f)
+                                    ),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = MaterialTheme.shapes.small
+                                )
+
+                                OutlinedTextField(
+                                    value = recMemo,
+                                    onValueChange = { recMemo = it },
+                                    placeholder = {
+                                        Text("Ketik poin cepat saat rapat berlangsung (opsional)...")
+                                    },
+                                    minLines = 2,
+                                    maxLines = 4,
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedTextColor = recOnSurface,
+                                        unfocusedTextColor = recOnSurface,
+                                        focusedBorderColor = Color(0xFF2DD4BF),
+                                        unfocusedBorderColor = recOnSurface.copy(alpha = 0.35f),
+                                        focusedPlaceholderColor = recOnSurface.copy(alpha = 0.65f),
+                                        unfocusedPlaceholderColor = recOnSurface.copy(alpha = 0.65f)
+                                    ),
+                                    modifier = Modifier.fillMaxWidth(),
+                                    shape = MaterialTheme.shapes.small
+                                )
+
+                                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    items(NoteCategory.entries) { cat ->
+                                        FilterChip(
+                                            selected = recCategory == cat,
+                                            onClick = { recCategory = cat },
+                                            label = { Text(cat.label) }
+                                        )
+                                    }
+                                }
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    OutlinedButton(
+                                        onClick = {
+                                            recTitle = ""
+                                            recMemo = ""
+                                            onCancelRecording()
+                                        },
+                                        border = BorderStroke(1.dp, recOnSurface.copy(alpha = 0.4f)),
+                                        modifier = Modifier.weight(1f)
+                                    ) {
+                                        Icon(
+                                            Icons.Outlined.Close,
+                                            contentDescription = null,
+                                            tint = recOnSurface,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Batal", color = recOnSurface)
+                                    }
+                                    Button(
+                                        onClick = {
+                                            val t = recTitle
+                                            val m = recMemo
+                                            val c = recCategory
+                                            recTitle = ""
+                                            recMemo = ""
+                                            onStopRecordingAndSave(t, m, c)
+                                        },
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = Color(0xFF14B8A6),
+                                            contentColor = Color(0xFF042F2E)
+                                        ),
+                                        modifier = Modifier.weight(1.6f)
+                                    ) {
+                                        Icon(Icons.Outlined.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Spacer(Modifier.width(6.dp))
+                                        Text("Selesai & Rangkum", fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Hero Quick Actions
+                if (!uiState.isRecording) {
+                    item {
+                        Card(
+                            shape = MaterialTheme.shapes.large,
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(14.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
                                 Text(
-                                    text = NoteViewModel.formatDuration(uiState.recordingElapsedMs),
-                                    color = Color(0xFF2DD4BF),
-                                    style = MaterialTheme.typography.titleMedium,
+                                    text = "Mulai Catat & Rangkum",
+                                    style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold
                                 )
-                            }
-
-                            OutlinedTextField(
-                                value = recTitle,
-                                onValueChange = { recTitle = it },
-                                placeholder = { Text("Judul rapat (opsional)") },
-                                singleLine = true,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp)
-                            )
-
-                            OutlinedTextField(
-                                value = recMemo,
-                                onValueChange = { recMemo = it },
-                                placeholder = {
-                                    Text("Ketik poin cepat saat rapat berlangsung (opsional)...")
-                                },
-                                minLines = 2,
-                                maxLines = 4,
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp)
-                            )
-
-                            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                items(NoteCategory.entries) { cat ->
-                                    FilterChip(
-                                        selected = recCategory == cat,
-                                        onClick = { recCategory = cat },
-                                        label = { Text(cat.label) }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    QuickActionTile(
+                                        icon = Icons.Outlined.Mic,
+                                        label = "Rekam Audio",
+                                        accent = MaterialTheme.colorScheme.error,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = onStartRecording
+                                    )
+                                    QuickActionTile(
+                                        icon = Icons.Outlined.RecordVoiceOver,
+                                        label = "Dikte Teks",
+                                        accent = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = onLaunchVoiceDictation
+                                    )
+                                    QuickActionTile(
+                                        icon = Icons.Outlined.EditNote,
+                                        label = "Tempel Teks",
+                                        accent = MaterialTheme.colorScheme.secondary,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = onOpenQuickSummarizer
+                                    )
+                                    QuickActionTile(
+                                        icon = Icons.Outlined.FolderOpen,
+                                        label = "Impor File",
+                                        accent = MaterialTheme.colorScheme.tertiary,
+                                        modifier = Modifier.weight(1f),
+                                        onClick = onImportTextFile
                                     )
                                 }
                             }
+                        }
+                    }
+                }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(10.dp)
-                            ) {
-                                OutlinedButton(
-                                    onClick = {
-                                        recTitle = ""
-                                        recMemo = ""
-                                        onCancelRecording()
-                                    },
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text("Batal", color = Color.White)
-                                }
-                                Button(
-                                    onClick = {
-                                        val t = recTitle
-                                        val m = recMemo
-                                        val c = recCategory
-                                        recTitle = ""
-                                        recMemo = ""
-                                        onStopRecordingAndSave(t, m, c)
-                                    },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = Color(0xFF14B8A6),
-                                        contentColor = Color(0xFF042F2E)
-                                    ),
-                                    modifier = Modifier.weight(1.6f)
-                                ) {
-                                    Icon(Icons.Rounded.Stop, contentDescription = null, modifier = Modifier.size(18.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text("Selesai & Rangkum", fontWeight = FontWeight.Bold)
+                // Search & Filter
+                item {
+                    OutlinedTextField(
+                        value = uiState.searchQuery,
+                        onValueChange = onSearchChange,
+                        placeholder = { Text("Cari judul, rangkuman, atau topik...") },
+                        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                        trailingIcon = {
+                            if (uiState.searchQuery.isNotBlank()) {
+                                IconButton(onClick = { onSearchChange("") }) {
+                                    Icon(Icons.Outlined.Close, contentDescription = "Bersihkan pencarian")
                                 }
                             }
-                        }
-                    }
-                }
-            }
-
-            // Hero Quick Actions
-            if (!uiState.isRecording) {
-                item {
-                    Card(
-                        shape = RoundedCornerShape(22.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(14.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            Text(
-                                text = "Mulai Catat & Rangkum",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold
-                            )
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                QuickActionTile(
-                                    icon = Icons.Rounded.Mic,
-                                    label = "Rekam Audio",
-                                    accent = Color(0xFFDC2626),
-                                    modifier = Modifier.weight(1f),
-                                    onClick = onStartRecording
-                                )
-                                QuickActionTile(
-                                    icon = Icons.Rounded.RecordVoiceOver,
-                                    label = "Dikte Teks",
-                                    accent = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = onLaunchVoiceDictation
-                                )
-                                QuickActionTile(
-                                    icon = Icons.Rounded.EditNote,
-                                    label = "Tempel Teks",
-                                    accent = MaterialTheme.colorScheme.secondary,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = onOpenQuickSummarizer
-                                )
-                                QuickActionTile(
-                                    icon = Icons.Rounded.FolderOpen,
-                                    label = "Impor File",
-                                    accent = MaterialTheme.colorScheme.tertiary,
-                                    modifier = Modifier.weight(1f),
-                                    onClick = onImportTextFile
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-
-            // Search & Filter
-            item {
-                OutlinedTextField(
-                    value = uiState.searchQuery,
-                    onValueChange = onSearchChange,
-                    placeholder = { Text("Cari judul, rangkuman, atau topik...") },
-                    leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
-                    trailingIcon = {
-                        if (uiState.searchQuery.isNotBlank()) {
-                            IconButton(onClick = { onSearchChange("") }) {
-                                Icon(Icons.Rounded.Close, contentDescription = "Bersihkan")
-                            }
-                        }
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-
-            item {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item {
-                        FilterChip(
-                            selected = uiState.selectedCategory == null && !uiState.onlyPinned,
-                            onClick = {
-                                onSelectCategory(null)
-                                if (uiState.onlyPinned) onTogglePinnedFilter()
-                            },
-                            label = { Text("Semua (${uiState.notes.size})") }
-                        )
-                    }
-                    item {
-                        FilterChip(
-                            selected = uiState.onlyPinned,
-                            onClick = onTogglePinnedFilter,
-                            leadingIcon = {
-                                Icon(
-                                    Icons.Rounded.PushPin,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            },
-                            label = { Text("Disematkan") }
-                        )
-                    }
-                    items(NoteCategory.entries) { category ->
-                        FilterChip(
-                            selected = uiState.selectedCategory == category,
-                            onClick = {
-                                onSelectCategory(if (uiState.selectedCategory == category) null else category)
-                            },
-                            label = { Text(category.label) }
-                        )
-                    }
-                }
-            }
-
-            // Empty State
-            if (uiState.filteredNotes.isEmpty()) {
-                item {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant
-                        ),
-                        shape = RoundedCornerShape(18.dp)
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(24.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.AutoAwesome,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(36.dp)
-                            )
-                            Text(
-                                text = "Belum ada catatan yang cocok",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Text(
-                                text = "Rekam rapat, dikte ide, atau tempel transkrip untuk merangkum otomatis.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Button(onClick = onOpenQuickSummarizer) {
-                                Text("Buat Rangkuman Baru")
-                            }
-                        }
-                    }
-                }
-            } else {
-                items(uiState.filteredNotes, key = { it.id }) { note ->
-                    NoteSummaryCard(
-                        note = note,
-                        onClick = { onOpenNote(note.id) },
-                        onTogglePin = { onTogglePinNote(note.id) }
+                        },
+                        singleLine = true,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.fillMaxWidth()
                     )
+                }
+
+                item {
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        item {
+                            FilterChip(
+                                selected = uiState.selectedCategory == null && !uiState.onlyPinned,
+                                onClick = {
+                                    onSelectCategory(null)
+                                    if (uiState.onlyPinned) onTogglePinnedFilter()
+                                },
+                                label = { Text("Semua (${uiState.notes.size})") }
+                            )
+                        }
+                        item {
+                            FilterChip(
+                                selected = uiState.onlyPinned,
+                                onClick = onTogglePinnedFilter,
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Outlined.PushPin,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                },
+                                label = { Text("Disematkan") }
+                            )
+                        }
+                        items(NoteCategory.entries) { category ->
+                            FilterChip(
+                                selected = uiState.selectedCategory == category,
+                                onClick = {
+                                    onSelectCategory(if (uiState.selectedCategory == category) null else category)
+                                },
+                                label = { Text(category.label) }
+                            )
+                        }
+                    }
+                }
+
+                // Empty State
+                if (uiState.filteredNotes.isEmpty()) {
+                    item {
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                            ),
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                            shape = MaterialTheme.shapes.large
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(24.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.AutoAwesome,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(34.dp)
+                                )
+                                Text(
+                                    text = "Belum ada catatan yang cocok",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                                Text(
+                                    text = "Rekam rapat, dikte ide, atau tempel transkrip untuk merangkum otomatis.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Button(onClick = onOpenQuickSummarizer) {
+                                    Text("Buat Rangkuman Baru")
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    items(uiState.filteredNotes, key = { it.id }) { note ->
+                        NoteSummaryCard(
+                            note = note,
+                            onClick = { onOpenNote(note.id) },
+                            onTogglePin = { onTogglePinNote(note.id) }
+                        )
+                    }
                 }
             }
         }
@@ -484,19 +497,20 @@ private fun QuickActionTile(
 ) {
     Surface(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(MaterialTheme.shapes.medium)
             .clickable(onClick = onClick),
-        color = accent.copy(alpha = 0.1f),
-        shape = RoundedCornerShape(14.dp)
+        color = accent.copy(alpha = 0.08f),
+        border = BorderStroke(1.dp, accent.copy(alpha = 0.22f)),
+        shape = MaterialTheme.shapes.medium
     ) {
         Column(
-            modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
+            modifier = Modifier.padding(vertical = 12.dp, horizontal = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             Icon(
                 imageVector = icon,
-                contentDescription = label,
+                contentDescription = null,
                 tint = accent,
                 modifier = Modifier.size(22.dp)
             )
@@ -504,6 +518,7 @@ private fun QuickActionTile(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -519,7 +534,7 @@ private fun NoteSummaryCard(
     onTogglePin: () -> Unit
 ) {
     val dateStr = remember(note.updatedAt) {
-        SimpleDateFormat("dd MMM, HH:mm", Locale("id", "ID")).format(Date(note.updatedAt))
+        SimpleDateFormat("dd MMM, HH:mm", Locale.forLanguageTag("id-ID")).format(Date(note.updatedAt))
     }
     val totalTasks = note.summary.actionItems.size
     val doneTasks = note.summary.actionItems.count { it.isDone }
@@ -528,14 +543,14 @@ private fun NoteSummaryCard(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(18.dp),
+        shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
@@ -544,6 +559,7 @@ private fun NoteSummaryCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -569,7 +585,7 @@ private fun NoteSummaryCard(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    Icons.Rounded.GraphicEq,
+                                    Icons.Outlined.GraphicEq,
                                     contentDescription = null,
                                     modifier = Modifier.size(13.dp),
                                     tint = MaterialTheme.colorScheme.onSecondaryContainer
@@ -586,23 +602,23 @@ private fun NoteSummaryCard(
                     Text(
                         text = dateStr,
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
                 }
 
-                IconButton(
-                    onClick = onTogglePin,
-                    modifier = Modifier.size(28.dp)
-                ) {
+                // 48dp minimum touch target per Android accessibility & UI/UX Pro Max
+                IconButton(onClick = onTogglePin) {
                     Icon(
-                        imageVector = Icons.Rounded.PushPin,
-                        contentDescription = "Sematkan",
+                        imageVector = Icons.Outlined.PushPin,
+                        contentDescription = if (note.isPinned) "Lepas sematan" else "Sematkan catatan",
                         tint = if (note.isPinned) {
                             MaterialTheme.colorScheme.primary
                         } else {
                             MaterialTheme.colorScheme.outline
                         },
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(20.dp)
                     )
                 }
             }
@@ -610,7 +626,6 @@ private fun NoteSummaryCard(
             Text(
                 text = note.title,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -629,9 +644,10 @@ private fun NoteSummaryCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     if (totalTasks > 0) {
+                        val allDone = doneTasks == totalTasks
                         Surface(
-                            color = if (doneTasks == totalTasks) {
-                                Color(0xFFDCFCE7)
+                            color = if (allDone) {
+                                MaterialTheme.colorScheme.secondaryContainer
                             } else {
                                 MaterialTheme.colorScheme.surfaceVariant
                             },
@@ -642,11 +658,11 @@ private fun NoteSummaryCard(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Icon(
-                                    Icons.Rounded.CheckCircle,
+                                    Icons.Outlined.CheckCircle,
                                     contentDescription = null,
                                     modifier = Modifier.size(13.dp),
-                                    tint = if (doneTasks == totalTasks) {
-                                        Color(0xFF15803D)
+                                    tint = if (allDone) {
+                                        MaterialTheme.colorScheme.onSecondaryContainer
                                     } else {
                                         MaterialTheme.colorScheme.primary
                                     }
@@ -655,8 +671,8 @@ private fun NoteSummaryCard(
                                 Text(
                                     text = "$doneTasks/$totalTasks tugas",
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = if (doneTasks == totalTasks) {
-                                        Color(0xFF15803D)
+                                    color = if (allDone) {
+                                        MaterialTheme.colorScheme.onSecondaryContainer
                                     } else {
                                         MaterialTheme.colorScheme.onSurfaceVariant
                                     }

@@ -18,7 +18,7 @@ import java.util.Locale
 
 object NoteExporter {
 
-    private val dateFormatter = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale("id", "ID"))
+    private val dateFormatter = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.forLanguageTag("id-ID"))
 
     fun formatForShare(note: NoteItem): String {
         val sb = StringBuilder()
